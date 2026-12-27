@@ -12,12 +12,10 @@ Backend systems, internal web apps and AI integration. The banner shows the audi
 <img src="img/bbox-cover.jpg" width="408" alt="BBOX: labels images for training vision models. FastAPI, YOLO, vision-language models">
 <a href="https://github.com/bigguydunk/Aquaminder"><img src="img/aquaminder.jpg" width="408" alt="Aquaminder: aquarium care schedule with email reminders. React, TypeScript, Supabase"></a>
 
-| Project | Description | Context |
-|---|---|---|
-| [**TernakKu**](https://github.com/bigguydunk/siternak-CAP) | Cattle breeding workflow, from the farmer's request to the birth report, with an Android app, a REST API and an admin panel | Capstone, team |
-| [**TUMBUH**](https://github.com/Raphcel/TUMBUH) | Internship applications, company reviews, signed applications and a tamper-evident audit log | Team |
-| **BBOX** | Image labeling with AI suggestions, human review and cost tracking | Internship, private code |
-| [**Aquaminder**](https://github.com/bigguydunk/Aquaminder) | Shared aquarium care schedules, fish disease records and email reminders | Team |
+- [**TernakKu**](https://github.com/bigguydunk/siternak-CAP): cattle breeding workflow from request to birth report. Android app, REST API and admin panel. *Capstone team project*
+- [**TUMBUH**](https://github.com/Raphcel/TUMBUH): internship platform with company reviews, digital signatures and a tamper-evident audit log. *Team project*
+- **BBOX**: AI-assisted image labeling with human review and cost tracking. *Internship project, private code*
+- [**Aquaminder**](https://github.com/bigguydunk/Aquaminder): shared aquarium care schedules, fish disease records and email reminders. *Team project*
 
 ## Tools
 
