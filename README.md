@@ -1,34 +1,31 @@
-# Hi, I'm Adam Naufal
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/banner-dark.svg">
+  <img src="img/banner-light.svg" width="100%" alt="Adam Naufal. I build systems where every change leaves a record. Animation: an audit log finds an entry that someone edited.">
+</picture>
 
-Final-year Computer Science student at IPB University, Indonesia. I build web systems with roles, databases and REST APIs, and I add AI where it saves people time.
+I'm a final-year Computer Science student at IPB University in Indonesia. I build web systems where people with different roles share the same work, and I add AI where it saves them time. The banner shows how the audit log I built for TUMBUH works.
 
 ## Projects
 
-| Project | What it does | My part |
-|---|---|---|
-| [**TUMBUH**](https://github.com/Raphcel/TUMBUH) | Career and internship platform for students, companies and admins. React, FastAPI, PostgreSQL | Tamper-evident audit log, digital signatures, field encryption, company reviews |
-| [**TernakKu**](https://github.com/bigguydunk/siternak-CAP) | Cattle breeding cases from farmer request to birth report. Express, PostgreSQL, React, Android | The whole backend and the web panel |
-| [**Aquaminder**](https://github.com/bigguydunk/Aquaminder) | Shared aquarium care schedule with email reminders. React, TypeScript, Supabase | Main contributor, frontend and backend |
-| **BBOX** (private code) | AI draws boxes on images, a person corrects them. FastAPI, YOLO, vision-language models | Everything |
+<a href="https://github.com/Raphcel/TUMBUH"><img src="img/tumbuh.jpg" width="408" alt="TUMBUH: career platform with an audit log that catches edits. React, FastAPI, PostgreSQL"></a>
+<a href="https://github.com/bigguydunk/siternak-CAP"><img src="img/ternakku.jpg" width="408" alt="TernakKu: cattle breeding cases, from request to birth. Express, PostgreSQL, React"></a>
+<img src="img/bbox.jpg" width="408" alt="BBOX: AI draws the boxes, a person approves them. FastAPI, YOLO, vision-language models">
+<a href="https://github.com/bigguydunk/Aquaminder"><img src="img/aquaminder.jpg" width="408" alt="Aquaminder: shared aquarium care with email reminders. React, TypeScript, Supabase"></a>
 
-<table>
-<tr>
-<td width="50%"><img src="img/tumbuh-audit.jpg" alt="TUMBUH audit log page reporting an edited entry"></td>
-<td width="50%"><img src="img/bbox.jpg" alt="BBOX labeling a street photo"></td>
-</tr>
-<tr>
-<td>TUMBUH: the audit log finds an entry I edited as a test.</td>
-<td>BBOX: a public test image labeled by a local YOLO model.</td>
-</tr>
-</table>
+| | What I built |
+|---|---|
+| [**TUMBUH**](https://github.com/Raphcel/TUMBUH) | The audit log service, digital signatures and field encryption for job applications, and company reviews |
+| [**TernakKu**](https://github.com/bigguydunk/siternak-CAP) | The whole backend (about 50 endpoints, 13 tables, three user roles) and the web panel |
+| **BBOX** | Everything, during my internship. About 2,600 images were labeled with it. The code is private |
+| [**Aquaminder**](https://github.com/bigguydunk/Aquaminder) | Most of the app, frontend and backend, in a team of five |
 
-## Tools I use
+## Tools
 
-**Backend:** Python, FastAPI, Node.js, Express, PostgreSQL, Supabase  
-**Frontend:** React, TypeScript, Tailwind CSS  
-**AI:** YOLO, PyTorch, OpenCV, LLM and vision-language model APIs  
-**Other:** Docker, Git, Vercel
+| | |
+|---|---|
+| **Backend** | Python, FastAPI, Node.js, Express, PostgreSQL, Supabase |
+| **Frontend** | React, TypeScript, Tailwind CSS |
+| **AI** | YOLO, PyTorch, OpenCV, LLM and vision-language model APIs |
+| **Delivery** | Docker, Git, Vercel |
 
-## Contact
-
-[LinkedIn](https://www.linkedin.com/in/adammnaufal/)
+[Connect with me on LinkedIn](https://www.linkedin.com/in/adammnaufal/)
