@@ -3,7 +3,7 @@
   <img src="img/banner-light.svg" width="100%" alt="Adam Naufal, full-stack developer, final-year Computer Science at IPB University. Animation: an audit log finds an entry that someone edited.">
 </picture>
 
-I mostly build backends, and the web apps that sit on top of them. The animation is the audit log I made for TUMBUH: edit one old entry and the check fails.
+Backend systems, internal web apps and AI integration. The banner shows the audit log from TUMBUH detecting an edited entry.
 
 ## Projects
 
@@ -12,18 +12,16 @@ I mostly build backends, and the web apps that sit on top of them. The animation
 <img src="img/bbox-cover.jpg" width="408" alt="BBOX: labels images for training vision models. FastAPI, YOLO, vision-language models">
 <a href="https://github.com/bigguydunk/Aquaminder"><img src="img/aquaminder.jpg" width="408" alt="Aquaminder: aquarium care schedule with email reminders. React, TypeScript, Supabase"></a>
 
-| | What I did |
-|---|---|
-| [**TernakKu**](https://github.com/bigguydunk/siternak-CAP) | The backend and the web admin. The Android app is based on [siternak-app](https://github.com/istiadilia/siternak-app) |
-| [**TUMBUH**](https://github.com/Raphcel/TUMBUH) | The company and job pages, company reviews, the audit log, and digital signatures |
-| **BBOX** | All of it, during my internship. The code is private |
-| [**Aquaminder**](https://github.com/bigguydunk/Aquaminder) | Most of the frontend and backend, in a team of five |
-
-Screenshots use test data.
+| Project | Description | Context |
+|---|---|---|
+| [**TernakKu**](https://github.com/bigguydunk/siternak-CAP) | Cattle breeding workflow, from the farmer's request to the birth report, with an Android app, a REST API and an admin panel | Capstone, team |
+| [**TUMBUH**](https://github.com/Raphcel/TUMBUH) | Internship applications, company reviews, signed applications and a tamper-evident audit log | Team |
+| **BBOX** | Image labeling with AI suggestions, human review and cost tracking | Internship, private code |
+| [**Aquaminder**](https://github.com/bigguydunk/Aquaminder) | Shared aquarium care schedules, fish disease records and email reminders | Team |
 
 ## Tools
 
-| | What I use |
+| Area | Technologies |
 |---|---|
 | **Backend** | Python, FastAPI, Node.js, Express, PostgreSQL, Supabase |
 | **Frontend** | React, TypeScript, Tailwind CSS |
