@@ -9,7 +9,7 @@
 
 Full-stack developer based in Jakarta, finishing a Computer Science degree at IPB University. Mostly backends, web apps and AI features, with games on the side.
 
-- **Work:** AI / Computer Vision intern at a CCTV analytics company, 2026. BBOX started there out of curiosity and became a daily tool.
+- **Work:** AI / Computer Vision intern at a CCTV analytics company, 2026. Data collection and model training for computer vision.
 - **Campus:** event chair at StudIEEE, the IEEE student branch at IPB. Led a team of 12 and a two-day coding seminar in 2025.
 - **Community:** helped build the [website of Arjowinangun village](https://arjowinangun-buluspesantren.github.io/), 2026.
 - **Games:** Top 20 at GameSeed 2025, student category.
