@@ -1,3 +1,10 @@
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="minesweeper/phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="minesweeper/phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="minesweeper/wide-dark.svg">
+  <img src="minesweeper/wide-light.svg" width="100%" alt="Minesweeper playing itself on this year's contribution graph">
+</picture>
+
 ## About
 
 Full-stack developer based in Jakarta, finishing a Computer Science degree at IPB University. Mostly backends, web apps and AI features, with games on the side.
