@@ -25,41 +25,87 @@ def fetch(user):
 
 
 def play(cells):
-    """Returns clicks [(time, cell)], opened {cell: time}, flags {cell: time} and the time of the win."""
+    """Plays from the visible numbers only. Returns moves [(time, cell, kind)], opened {cell: time}, flags {cell: time}, numbers, win time."""
     mines = {k for k, n in cells.items() if n}
-    around = lambda k: [(k[0] + a, k[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a or b) and (k[0] + a, k[1] + b) in cells]
-    count = {k: sum(m in mines for m in around(k)) for k in cells}
-    opened, clicks, t = {}, [], 2.0
+    around = {k: [(k[0] + a, k[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a or b) and (k[0] + a, k[1] + b) in cells] for k in cells}
+    count = {k: sum(m in mines for m in around[k]) for k in cells}
+    opened, flags, moves = {}, {}, []
 
-    def region(start):
-        seen, queue = {start: 0}, deque([start])
+    def reveal(k, t):  # opens a square, and everything around it while the number is 0
+        assert k not in mines
+        queue, last = deque([(k, t)]), t
+        opened[k] = t
         while queue:
-            k = queue.popleft()
-            for m in around(k) if count[k] == 0 else []:
-                if m not in seen and m not in opened:  # neighbours of a 0 are never mines
-                    seen[m] = seen[k] + 1
-                    queue.append(m)
-        return seen
+            k, last = queue.popleft()
+            for m in around[k] if count[k] == 0 else []:
+                if m not in opened:
+                    opened[m] = last + .03
+                    queue.append((m, last + .03))
+        return last
 
+    def think():  # what the open numbers prove: safe squares, mines, and how likely each square is to be a mine
+        rules = set()
+        for k in opened:
+            hidden = frozenset(m for m in around[k] if m not in opened and m not in flags)
+            if hidden:
+                rules.add((hidden, count[k] - sum(m in flags for m in around[k])))
+        safe, found = set(), set()
+        for hidden, n in rules:
+            safe |= hidden if n == 0 else set()
+            found |= hidden if n == len(hidden) else set()
+        if not safe and not found:  # compare two numbers that share squares
+            for a, n in rules:
+                for b, m in rules:
+                    if a < b and m - n in (0, len(b - a)):
+                        (found if m - n else safe).update(b - a)
+        risk = defaultdict(float)
+        for hidden, n in rules:
+            for m in hidden:
+                risk[m] = max(risk[m], n / len(hidden))
+        return safe, found, risk
+
+    middle = (max(k[0] for k in cells) / 2, 3)
+    first = min((k for k in cells if k not in mines), key=lambda k: (count[k] > 0, math.dist(k, middle)))
+    t, here = 2.0, first
+    moves.append((t, first, "open"))
+    busy = reveal(first, t + .04)
     while len(opened) < len(cells) - len(mines):
-        rest = [k for k in cells if k not in opened and k not in mines]
-        zeros = [k for k in rest if count[k] == 0]
-        here = clicks[-1][1] if clicks else (0, 3)
-        k = max(zeros, key=lambda k: (len(region(k)), -math.dist(k, here))) if zeros else min(rest, key=lambda k: math.dist(k, here))
-        new = region(k)
-        clicks.append((t, k))
-        opened.update({m: t + .05 + d * .032 for m, d in new.items()})
-        t += .05 + max(new.values()) * .032 + (.5 if len(new) > 12 else .14)
-    flags = {k: t + .15 + i * min(.05, 3 / len(mines)) for i, k in enumerate(sorted(mines))}
+        safe, found, risk = think()
+        hidden = [k for k in cells if k not in opened and k not in flags]
+        if len(flags) == len(mines):
+            safe = set(hidden)
+        # a number with all its mines flagged opens the rest of its neighbours in one click
+        chords = {k for k in opened if count[k] and any(m in safe for m in around[k]) and sum(m in flags for m in around[k]) == count[k]}
+        near = {m for k in chords for m in around[k]}
+        options = [(math.dist(here, k), k, "chord") for k in chords] + [(math.dist(here, k), k, "flag") for k in found]
+        options += [(math.dist(here, k), k, "open") for k in safe - near]
+        pause = .13
+        if options:
+            _, k, kind = min(options)
+        else:  # nothing is certain: take the least risky square, after a moment of thought
+            left = (len(mines) - len(flags)) / len(hidden)
+            k, kind, pause = min((k for k in hidden if k not in mines), key=lambda k: (round(risk.get(k, left), 2), math.dist(here, k))), "guess", .7
+        t = max(t, busy + (.25 if busy - t > .15 else 0)) + pause + min(math.dist(here, k) * .035, .45)
+        moves.append((t, k, kind))
+        here = k
+        if kind == "flag":
+            assert k in mines
+            flags[k] = busy = t + .04
+        else:
+            for m in [m for m in around[k] if m not in opened and m not in flags] if kind == "chord" else [k]:
+                if m not in opened:
+                    busy = max(busy, reveal(m, t + .04))
+    win = max(opened.values()) + .1
+    flags.update({k: win for k in mines if k not in flags})  # the game flags what is left
     assert set(opened) | mines == set(cells) and not set(opened) & mines
-    return clicks, opened, flags, count, max(flags.values()) + .3
+    return moves, opened, flags, count, win
 
 
 def draw(weeks, theme):
     c = THEMES[theme]
     cells = {(i, d["weekday"]): d["contributionCount"] for i, w in enumerate(weeks) for d in w["contributionDays"]}
-    clicks, opened, flags, count, win = play(cells)
-    width, end, T, css, names = len(weeks) * P - 3, win + 2.2, win + 4.2, [], {}
+    moves, opened, flags, count, win = play(cells)
+    width, end, T, css, names = len(weeks) * P - 3, win + 2.5, win + 4.5, [], {}
     pct = lambda t: f"{min(max(t / T * 100, 0), 100):.2f}%"
 
     def show(on, off, fade=.05):  # CSS class for something visible between two moments
@@ -91,12 +137,13 @@ def draw(weeks, theme):
     top = 7 * P + 9
     led = lambda n: "".join(f'<path transform="translate({3 + i * 12} 3)" d="{"".join(LED[s] for s in SEGMENTS[int(ch)])}"/>' for i, ch in enumerate(f"{min(n, 999):03d}"))
     panel = lambda x, body: f'<g transform="translate({x} {top})"><rect width="40" height="24" rx="3" fill="#1a0505"/><g fill="#ff3b30">{body}</g></g>'
-    marks = [0] + sorted(flags.values()) + [end]
-    out.append(panel(0, "".join(f'<g class="{show(marks[i] if i else -1, marks[i + 1], .01)}">{led(len(flags) - i)}</g>' for i in range(len(flags) + 1))
+    marks = [-1] + sorted(set(flags.values())) + [end]
+    left = lambda t: sum(f > t for f in flags.values())
+    out.append(panel(0, "".join(f'<g class="{show(a, b, .01)}">{led(left(a))}</g>' for a, b in zip(marks, marks[1:]))
                      + f'<g class="{show(end, T, .01)}">{led(len(flags))}</g>'))
-    start = clicks[0][0]
+    start = moves[0][0]
     secs = [start + i for i in range(1, math.ceil(win - start))]
-    out.append(panel(width - 40, f'<g class="{show(-1, secs[0], .01)}">{led(0)}</g>' + "".join(
+    out.append(panel(width - 40, f'<g class="{show(-1, (secs + [end])[0], .01)}">{led(0)}</g>' + "".join(
         f'<g class="{show(t, (secs + [end])[i + 1], .01)}">{led(i + 1)}</g>' for i, t in enumerate(secs)) + f'<g class="{show(end, T, .01)}">{led(0)}</g>'))
     face = f'<g transform="translate({width / 2} {top + 12})">'
     dark = 'fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"'
@@ -107,26 +154,31 @@ def draw(weeks, theme):
     at = lambda t, x, y, s=1: f"{pct(t)}{{transform:translate({x:.0f}px,{y:.0f}px) scale({s})}}"
     mid = lambda k: (k[0] * P + 5, k[1] * P + 5)
     away = (width + 20, top)
-    keys = [at(0, *away), at(1.1, *away)]
-    for t, k in clicks:
-        keys += [at(t - .05, *mid(k)), at(t, *mid(k), .8), at(t + .05, *mid(k))]
-    keys += [at(t, *mid(k)) for k, t in flags.items()] + [at(win + .5, *away), at(T, *away)]
+    keys, before = [at(0, *away), at(1.1, *away)], 1.2
+    last = moves[0][1]
+    for t, k, kind in moves:
+        # rest on the last square, move, press
+        go = max(before, t - .1 - min(.5, .06 + math.dist(k, last) * .035)) if before > 1.2 else 1.2
+        keys += ([at(go, *mid(last))] if before > 1.2 else []) + [at(t - .05, *mid(k)), at(t, *mid(k), .82), at(t + .05, *mid(k))]
+        before, last = t + .06, k
+    keys += [at(win + .6, *mid(last)), at(win + 1.4, *away), at(T, *away)]
     css.append(f"@keyframes cur{{{''.join(keys)}}}.cur{{animation:cur {T:.2f}s infinite ease-in-out}}")
     css.append("@media (prefers-reduced-motion:reduce){*{animation:none!important}.cur{opacity:0}}")
     out.append('<g class="cur"><path d="M0 0V17L4.2 13.2 7 19.5 10 18.2 7.2 12.2H13Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></g>')
     label = f"Minesweeper played on a GitHub contribution graph, with {len(flags)} active days as the mines"
+    stats = f"{T:.1f}s, {len(moves)} moves, {sum(m[2] == 'guess' for m in moves)} guesses"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 {width + 6} {top + HUD - 4}" role="img" aria-label="{label}">'
-            f'<style>{"".join(css)}</style>{"".join(out)}</svg>'), round(T, 1), len(clicks)
+            f'<style>{"".join(css)}</style>{"".join(out)}</svg>'), stats
 
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     weeks = fetch(sys.argv[1])
     for size, part in (("wide", weeks), ("phone", weeks[-26:])):
-        if not any(d["contributionCount"] for w in part for d in w["contributionDays"]):
-            continue  # no mines, no game: keep the previous picture
+        if len({d["contributionCount"] > 0 for w in part for d in w["contributionDays"]}) < 2:
+            continue  # all mines or none, no game: keep the previous picture
         for theme in THEMES:
-            svg, seconds, n = draw(part, theme)
+            svg, stats = draw(part, theme)
             with open(os.path.join(here, f"{size}-{theme}.svg"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(svg)
-        print(size, f"{seconds}s, {n} clicks, {len(svg) // 1024} KB")
+        print(f"{size}: {stats}, {len(svg) // 1024} KB")
