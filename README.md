@@ -23,7 +23,7 @@ Full-stack developer based in Jakarta, finishing a Computer Science degree at IP
 
 - [**TernakKu**](https://github.com/bigguydunk/siternak-CAP): cattle breeding workflow from request to birth report. Android app, REST API and admin panel. *Capstone team project*
 - [**TUMBUH**](https://github.com/Raphcel/TUMBUH): internship platform with company reviews, digital signatures and a tamper-evident audit log. *Team project*
-- **BBOX**: AI-assisted image labeling with human review and cost tracking. *Internship project, private code*
+- **BBOX**: AI-assisted image labeling with human review and cost tracking. *Personal tool, private code*
 - [**Aquaminder**](https://github.com/bigguydunk/Aquaminder): shared aquarium care schedules, fish disease records and email reminders. *Team project*
 
 ## Tools
