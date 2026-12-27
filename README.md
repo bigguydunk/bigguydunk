@@ -9,7 +9,7 @@ I mostly build backends, and the web apps that sit on top of them. The animation
 
 <a href="https://github.com/bigguydunk/siternak-CAP"><img src="img/ternakku.jpg" width="408" alt="TernakKu: Android app for tracking cattle breeding. Kotlin, Express, PostgreSQL"></a>
 <a href="https://github.com/Raphcel/TUMBUH"><img src="img/tumbuh.jpg" width="408" alt="TUMBUH: internship platform with an audit log that spots edits. React, FastAPI, PostgreSQL"></a>
-<img src="img/bbox.jpg" width="408" alt="BBOX: labels images for training vision models. FastAPI, YOLO, vision-language models">
+<img src="img/bbox-cover.jpg" width="408" alt="BBOX: labels images for training vision models. FastAPI, YOLO, vision-language models">
 <a href="https://github.com/bigguydunk/Aquaminder"><img src="img/aquaminder.jpg" width="408" alt="Aquaminder: aquarium care schedule with email reminders. React, TypeScript, Supabase"></a>
 
 | | What I did |
@@ -21,7 +21,7 @@ I mostly build backends, and the web apps that sit on top of them. The animation
 
 ## Tools
 
-| | |
+| | What I use |
 |---|---|
 | **Backend** | Python, FastAPI, Node.js, Express, PostgreSQL, Supabase |
 | **Frontend** | React, TypeScript, Tailwind CSS |
