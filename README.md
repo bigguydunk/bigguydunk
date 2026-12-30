@@ -24,7 +24,7 @@ Full-stack developer based in Jakarta, finishing a Computer Science degree at IP
 - [**TUMBUH**](https://github.com/Raphcel/TUMBUH): internship platform with company reviews, digital signatures and a tamper-evident audit log. *Team project*
 - **BBOX**: AI-assisted image labeling with human review and cost tracking. *Personal tool, private code*
 - [**Aquaminder**](https://github.com/bigguydunk/Aquaminder): shared aquarium care schedules, fish disease records and email reminders. *Team project*
-- [**Lyric Overlay**](https://github.com/bigguydunk/lyric-overlay): Windows program that shows the lyrics of the current song on top of other windows. Can work out missing word timing from the audio with a speech model. *Personal project*
+- [**Show Your Lyrics**](https://github.com/bigguydunk/show-your-lyrics): Windows program that shows the lyrics of the current song on top of other windows. Can work out missing word timing from the audio with a speech model. *Personal project*
 
 ## Tools
 
